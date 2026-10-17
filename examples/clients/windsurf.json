@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "commerceai": {
+      "serverUrl": "https://commerceai.ai/mcp/",
+      "headers": {
+        "Authorization": "Bearer <YOUR_API_KEY>"
+      }
+    }
+  }
+}

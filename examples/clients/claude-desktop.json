@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "commerceai": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://commerceai.ai/mcp/",
+        "--header",
+        "Authorization: Bearer ${COMMERCEAI_API_KEY}"
+      ],
+      "env": {
+        "COMMERCEAI_API_KEY": "<YOUR_API_KEY>"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "servers": {
+    "commerceai": {
+      "type": "http",
+      "url": "https://commerceai.ai/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${input:commerceai-api-key}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "commerceai-api-key",
+      "description": "CommerceAI API key",
+      "password": true
+    }
+  ]
+}

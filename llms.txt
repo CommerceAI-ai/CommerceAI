@@ -1,0 +1,25 @@
+# CommerceAI
+
+> CommerceAI is a shopping agent for AI agents. One remote MCP tool, `shopping_agent`, at `https://commerceai.ai/mcp/` (Streamable HTTP, `Authorization: Bearer <API key>`), searches the US product catalog, compares products it already returned, and answers product questions. Each result has self-contained text for the model (`content[0].text`) and structured data for code (`structuredContent`: `outcome`, `answer_text`, `answer_items`, `item_comparison_table`, `usage`). A completed turn is billed by input tokens, output tokens, and tool calls (1 credit = $0.001); refusals and errors cost 0.
+
+## Get started
+
+- [Overview](https://commerceai.ai/docs/): what the tool does, scope, and how a call works
+- [Quickstart](https://commerceai.ai/docs/guide/quickstart): create an API key, a prompt for coding agents, and client configs for Python, Cursor, and Claude Desktop
+
+## API reference
+
+- [Agent Capabilities](https://commerceai.ai/docs/reference/shopping-agent): request parameters, response fields, item fields, comparison tables, usage
+- [Outcomes](https://commerceai.ai/docs/reference/outcomes): SUCCESS, NEEDS_CLARIFICATION, NO_RESULTS, UNSUPPORTED, and what each costs
+- [Errors & Retries](https://commerceai.ai/docs/reference/errors): error format, error codes, and retry rules
+
+## Guides
+
+- [Conversations](https://commerceai.ai/docs/guide/conversations): continuing a conversation and referring to products with `selected_item_ids`
+- [Credits](https://commerceai.ai/docs/guide/credits): how calls are charged and how to get credits
+- [Limits & Boundary](https://commerceai.ai/docs/guide/rate-limits): rate limits, timeouts, lifetimes, and out-of-scope requests
+
+## Optional
+
+- [Price](https://commerceai.ai/docs/pricing): free credits and buying credits
+- [SKILL.md](skills/commerceai-shopping/SKILL.md): agent skill for using `shopping_agent`

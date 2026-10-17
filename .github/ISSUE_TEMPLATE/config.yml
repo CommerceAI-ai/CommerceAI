@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://commerceai.ai/docs/
+    about: Setup, API reference, errors, and pricing.
+  - name: Account, billing, and higher limits
+    url: mailto:support@commerceai.ai
+    about: Email support for account and billing questions.
+  - name: Security issues
+    url: https://github.com/CommerceAI-ai/CommerceAI/blob/main/SECURITY.md
+    about: Report vulnerabilities privately. Do not open a public issue.

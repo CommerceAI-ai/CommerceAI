@@ -1,0 +1,26 @@
+name: Bug report
+description: The tool, docs, or a client configuration does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste your API key. For account, billing, or rate-limit questions, email support@commerceai.ai.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you sent, what you expected, and what you got.
+    validations:
+      required: true
+  - type: input
+    id: request-id
+    attributes:
+      label: request_id
+      description: From `structuredContent.request_id` or the error object, if the call reached the server.
+  - type: input
+    id: client
+    attributes:
+      label: Client and version
+      placeholder: Cursor 1.7, Claude Desktop 0.13, mcp (Python) 2.3.0, ...
+    validations:
+      required: true
