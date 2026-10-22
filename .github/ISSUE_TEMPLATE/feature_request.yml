@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest a capability for shopping_agent or an improvement to the docs.
+description: Suggest a capability for the Search API or shopping_agent, or an improvement to the docs.
 labels: [enhancement]
 body:
   - type: textarea

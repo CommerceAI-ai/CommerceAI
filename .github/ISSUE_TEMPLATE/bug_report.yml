@@ -1,5 +1,5 @@
 name: Bug report
-description: The tool, docs, or a client configuration does not work as documented.
+description: The Search API, shopping_agent, the docs, or a client configuration does not work as documented.
 labels: [bug]
 body:
   - type: markdown
@@ -16,11 +16,11 @@ body:
     id: request-id
     attributes:
       label: request_id
-      description: From `structuredContent.request_id` or the error object, if the call reached the server.
+      description: From the Search API response or error body, or from `structuredContent.request_id` or the error object of shopping_agent, if the call reached the server.
   - type: input
     id: client
     attributes:
       label: Client and version
-      placeholder: Cursor 1.7, Claude Desktop 0.13, mcp (Python) 2.3.0, ...
+      placeholder: Cursor 1.7, Claude Desktop 0.13, mcp (Python) 2.3.0, requests 2.32, Node.js 20, ...
     validations:
       required: true

@@ -14,6 +14,6 @@ We acknowledge reports within 3 business days.
 
 ## What the service does
 
-- `shopping_agent` is read-only. It does not place orders, change carts, or sign in to store accounts.
+- The Search API and `shopping_agent` are read-only. They do not place orders, change carts, or sign in to store accounts.
 - Product links send the shopper to the merchant's page. Payment happens on the merchant's site, not through CommerceAI.
 - Data handling is described in the [CommerceAI Privacy Policy](https://commerceai.ai/privacy-policy).

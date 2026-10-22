@@ -1,6 +1,6 @@
 # CommerceAI
 
-> CommerceAI is a shopping agent for AI agents. One remote MCP tool, `shopping_agent`, at `https://commerceai.ai/mcp/` (Streamable HTTP, `Authorization: Bearer <API key>`), searches the US product catalog, compares products it already returned, and answers product questions. Each result has self-contained text for the model (`content[0].text`) and structured data for code (`structuredContent`: `outcome`, `answer_text`, `answer_items`, `item_comparison_table`, `usage`). A completed turn is billed by input tokens, output tokens, and tool calls (1 credit = $0.001); refusals and errors cost 0.
+> CommerceAI is a shopping agent for AI agents. One remote MCP tool, `shopping_agent`, at `https://commerceai.ai/mcp/` (Streamable HTTP, `Authorization: Bearer <API key>`), searches the US product catalog, compares products it already returned, and answers product questions. Each result has self-contained text for the model (`content[0].text`) and structured data for code (`structuredContent`: `outcome`, `answer_text`, `answer_items`, `item_comparison_table`, `usage`). A completed turn is billed by input tokens, output tokens, and tool calls (1 credit = $0.001); refusals and errors cost 0. The Search API, `POST https://commerceai.ai/api/v1/catalog/search` (REST, the same Bearer API key), returns ranked US products with offers from Amazon, Walmart, and Macy's for 5 credits per request; it is not an MCP tool.
 
 ## Get started
 
@@ -9,6 +9,7 @@
 
 ## API reference
 
+- [Search API](https://commerceai.ai/docs/reference/search-api): product search request parameters, product offers, responses, and limits
 - [Agent Capabilities](https://commerceai.ai/docs/reference/shopping-agent): request parameters, response fields, item fields, comparison tables, usage
 - [Outcomes](https://commerceai.ai/docs/reference/outcomes): SUCCESS, NEEDS_CLARIFICATION, NO_RESULTS, UNSUPPORTED, and what each costs
 - [Errors & Retries](https://commerceai.ai/docs/reference/errors): error format, error codes, and retry rules
@@ -17,7 +18,7 @@
 
 - [Conversations](https://commerceai.ai/docs/guide/conversations): continuing a conversation and referring to products with `selected_item_ids`
 - [Credits](https://commerceai.ai/docs/guide/credits): how calls are charged and how to get credits
-- [Limits & Boundary](https://commerceai.ai/docs/guide/rate-limits): rate limits, timeouts, lifetimes, and out-of-scope requests
+- [Limits & Scope](https://commerceai.ai/docs/guide/rate-limits): rate limits, timeouts, lifetimes, and out-of-scope requests
 
 ## Optional
 

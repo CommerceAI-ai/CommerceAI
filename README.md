@@ -1,13 +1,14 @@
 # CommerceAI
 
-A shopping agent for AI agents. Connect one remote MCP server and your agent can search the US product catalog, compare products, and answer product questions, with merchant links for checkout.
+A shopping agent for AI agents. Connect one remote MCP server and your agent can search the US product catalog, compare products, and answer product questions, with merchant links for checkout. When your code needs product data directly, the Search API returns ranked US products with retailer offers in one REST request.
 
 - **One tool:** `shopping_agent`. The `query` text decides whether it searches, compares, or answers a question.
 - **Remote MCP server:** `https://commerceai.ai/mcp/` over Streamable HTTP. Nothing to install or host.
 - **Two outputs per call:** self-contained text for your model, and structured products, comparison tables, and outcome for your code.
-- **Free to start:** 1,000 free credits every month. A completed shopping turn is billed by input tokens, output tokens, and tool calls, at 1 credit = $0.001. See [Price](https://commerceai.ai/docs/pricing).
+- **Search API:** `POST https://commerceai.ai/api/v1/catalog/search` with the same API key. One request returns products and their offers from Amazon, Walmart, and Macy's. See [Search API](#search-api).
+- **Free to start:** 1,000 free credits every month, at 1 credit = $0.001. A Search API request costs 5 credits. A completed `shopping_agent` turn is billed by input tokens, output tokens, and tool calls. See [Price](https://commerceai.ai/docs/pricing).
 
-This repository holds the documentation, client configuration examples, and an agent skill. The server itself is a hosted service.
+This repository holds the documentation, client configuration examples, code examples, and an agent skill. The server itself is a hosted service.
 
 ## Example requests
 
@@ -27,7 +28,7 @@ This repository holds the documentation, client configuration examples, and an a
    export COMMERCEAI_API_KEY="<YOUR_API_KEY>"
    ```
 
-3. Connect a client below, or let your coding agent write the integration with the prompt in the [Quickstart](https://commerceai.ai/docs/guide/quickstart).
+3. Connect a client below, or let your coding agent write the integration with the prompt in the [Quickstart](https://commerceai.ai/docs/guide/quickstart). To call the Search API from your code, see [Search API](#search-api).
 
 ## Connect a client
 
@@ -92,7 +93,7 @@ Send `Authorization: Bearer <YOUR_API_KEY>` on every request. A missing, invalid
 
 Out-of-scope requests get a short refusal and cost 0 credits. The tool is read-only: it never places orders or changes anything on the shopper's behalf.
 
-## Common errors
+## Common `shopping_agent` errors
 
 Errors cost 0 credits. Branch on `structuredContent.error.code` and retry only when `error.retryable` is `true`.
 
@@ -107,13 +108,69 @@ Errors cost 0 credits. Branch on `structuredContent.error.code` and retry only w
 
 All error codes and retry rules: [Errors & Retries](https://commerceai.ai/docs/reference/errors).
 
+## Search API
+
+One request takes a product query and returns a ranked list of US products, each with offers from the retailers that sell it. It does not hold a conversation; use `shopping_agent` for comparison, product Q&A, and follow-ups. Search is REST only and is not available as an MCP tool.
+
+```bash
+curl https://commerceai.ai/api/v1/catalog/search \
+  -H "Authorization: Bearer $COMMERCEAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "wireless earbuds", "filters": {"price_max": 50}, "limit": 5}'
+```
+
+| Example | Requires |
+|---|---|
+| [search.py](examples/search/search.py) | Python 3.9+ and `requests` ([requirements.txt](examples/search/requirements.txt)) |
+| [search.mjs](examples/search/search.mjs) | Node.js 18+, no package to install |
+
+### Parameters
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `query` | string | Yes | Product keywords or a short description, 1 to 200 characters. |
+| `filters` | object | No | `price_min` and `price_max` in USD, `websites` (`amazon`, `walmart`, `macys`), and `brands` (at most 20). |
+| `limit` | integer | No | Number of products, 1 to 20. Default 20. There is no next page. |
+| `offer_limit` | integer | No | Offers per product, 1 to 20. Default 3. Each retailer contributes at most its cheapest offer. |
+| `market` | string | No | Default `US`, the only supported market. |
+| `request_id` | string | No | Your own UUID for this request. Reusing an id returns `IDEMPOTENCY_CONFLICT`. |
+
+Unknown parameters and filters are rejected with `INVALID_ARGUMENT`.
+
+### Response
+
+| Field | Content |
+|---|---|
+| `outcome` | `SUCCESS`: products found. `NO_RESULTS`: nothing matched. `UNSUPPORTED`: the market is not supported; nothing was searched. |
+| `products` | Best match first. Fields include `title`, `brand`, `image_url`, `price_min`, `price_max`, `availability`, `rating`, and `offers`. Fields with no value are omitted. |
+| `products[].offers` | Lowest price first. Fields include `source_site`, `price`, `availability`, `buy_url`, and `updated_at`. |
+| `usage.credits_used` | Credits this request used. |
+| `request_id` | Quote it when you contact support. |
+
+### Billing and errors
+
+A request costs 5 credits when it returns `SUCCESS` or `NO_RESULTS`. An unsupported market and a request that ends in an error cost 0 credits. Search requests are billed separately from `shopping_agent`.
+
+Errors return an HTTP status and a body with `error`, `message`, `request_id`, and `retryable`. Retry only when `retryable` is `true`.
+
+| HTTP | `error` | What to do |
+|---|---|---|
+| 400 | `INVALID_ARGUMENT` | Fix the request. |
+| 401 | `UNAUTHENTICATED` | Check the `Authorization` header. Create a new key if needed. |
+| 403 | `INSUFFICIENT_CREDITS` | Top up in **Billing**, or wait for the monthly free credits. |
+| 409 | `IDEMPOTENCY_CONFLICT` | Send a new `request_id`. |
+| 429 | `RATE_LIMITED`, `SHARED_CAPACITY` | Wait for the `Retry-After` header, then retry. |
+| 503, 504 | `SERVICE_UNAVAILABLE`, `UPSTREAM_TIMEOUT` | Retry with backoff. |
+
+Search has its own rate limits, separate from `shopping_agent`. Full reference: [Search API](https://commerceai.ai/docs/reference/search-api).
+
 ## Documentation
 
 | Section | Pages |
 |---|---|
 | Get started | [Overview](https://commerceai.ai/docs/), [Quickstart](https://commerceai.ai/docs/guide/quickstart) |
-| API reference | [Agent Capabilities](https://commerceai.ai/docs/reference/shopping-agent), [Outcomes](https://commerceai.ai/docs/reference/outcomes), [Errors & Retries](https://commerceai.ai/docs/reference/errors) |
-| Guides | [Conversations](https://commerceai.ai/docs/guide/conversations), [Credits](https://commerceai.ai/docs/guide/credits), [Limits & Boundary](https://commerceai.ai/docs/guide/rate-limits) |
+| API reference | [Search API](https://commerceai.ai/docs/reference/search-api), [Agent Capabilities](https://commerceai.ai/docs/reference/shopping-agent), [Outcomes](https://commerceai.ai/docs/reference/outcomes), [Errors & Retries](https://commerceai.ai/docs/reference/errors) |
+| Guides | [Conversations](https://commerceai.ai/docs/guide/conversations), [Credits](https://commerceai.ai/docs/guide/credits), [Limits & Scope](https://commerceai.ai/docs/guide/rate-limits) |
 | Pricing | [Price](https://commerceai.ai/docs/pricing) |
 
 For AI tools, [llms.txt](llms.txt) indexes these pages. Agents that support skills can load [skills/commerceai-shopping](skills/commerceai-shopping/SKILL.md).
