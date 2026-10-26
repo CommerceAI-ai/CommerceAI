@@ -1,6 +1,6 @@
 # CommerceAI
 
-A shopping agent for AI agents. Connect one remote MCP server and your agent can search the US product catalog, compare products, and answer product questions, with merchant links for checkout. When your code needs product data directly, the Search API returns ranked US products with retailer offers in one REST request.
+The E-commerce Marketplace For Every AI Agent. A Governed Catalog Of 600M+ US Products, Plus Four Agent Ready Capabilities Search, Price Comparison, Product-Vs-Product, And Detailed Q&A. When your code needs product data directly, the Search API returns ranked US products with retailer offers in one REST request.
 
 - **One tool:** `shopping_agent`. The `query` text decides whether it searches, compares, or answers a question.
 - **Remote MCP server:** `https://commerceai.ai/mcp/` over Streamable HTTP. Nothing to install or host.
