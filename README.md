@@ -143,7 +143,7 @@ Unknown parameters and filters are rejected with `INVALID_ARGUMENT`.
 |---|---|
 | `outcome` | `SUCCESS`: products found. `NO_RESULTS`: nothing matched. `UNSUPPORTED`: the market is not supported; nothing was searched. |
 | `products` | Best match first. Fields include `title`, `brand`, `image_url`, `price_min`, `price_max`, `availability`, `rating`, and `offers`. Fields with no value are omitted. |
-| `products[].offers` | Lowest price first. Fields include `source_site`, `price`, `availability`, `buy_url`, and `updated_at`. |
+| `products[].offers` | Lowest price first. Fields include `source_site`, `price`, `availability`, and `buy_url`. |
 | `usage.credits_used` | Credits this request used. |
 | `request_id` | Quote it when you contact support. |
 
